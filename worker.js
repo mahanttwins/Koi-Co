@@ -6,6 +6,8 @@ const destinations = {
   '/menu': 'https://menu.joinsummer.app/?type=dine_in&qr_code=p6Ba5k3cFirjD4Jnw0m4kDOl5Z8Mmg1SMhHDDTPSYRQV5v0RX2DOBDrHaev1Z%2F0a6zQ81Jta7QIOBo%2BIT8wecEU8MvegKuEzOGy6xnTzbgs%3D'
 };
 
+const pages = { '/': '/index.html', '/walkthrough': '/walkthrough.html', '/walkthrough/': '/walkthrough.html' };
+
 const dishes = [
   { name: 'Crispy Lotus Stem', category: 'Starter', group: 'veg' },
   { name: 'Chilli Prawns', category: 'Starter', group: 'nonveg' },
@@ -37,7 +39,7 @@ export default {
         source: 'https://www.zomato.com/hyderabad/koi-co-bar-and-kitchen-sainikpuri-secunderabad/order'
       }), { headers: { ...defaults, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' } });
     }
-    const key = pathname === '/' ? '/index.html' : pathname;
+    const key = Object.hasOwn(pages, pathname) ? pages[pathname] : pathname;
     if (!Object.hasOwn(assets, key)) {
       return new Response(head ? null : 'Page not found', { status: 404, headers: { ...defaults, 'Content-Type': 'text/plain; charset=utf-8' } });
     }
@@ -48,6 +50,9 @@ export default {
       'Cache-Control': 'public, max-age=300',
       ETag: asset.etag
     };
+    if (key === '/walkthrough.html') {
+      headers['Content-Security-Policy'] += '; frame-src https://www.youtube-nocookie.com';
+    }
     if (request.headers.get('If-None-Match') === asset.etag) return new Response(null, { status: 304, headers });
     const body = asset.binary ? () => Uint8Array.from(atob(asset.body), character => character.charCodeAt(0)) : () => asset.body;
     return new Response(head ? null : body(), { headers });
