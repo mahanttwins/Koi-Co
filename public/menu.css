@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+.menu-page .site-header{position:relative;background:#141710}
+.menu-page nav [aria-current]{color:var(--gold)}
+.food-hero{background:linear-gradient(90deg,#131711f2,#13171164),url('/dining.jpg') center 60%/cover;border-bottom:1px solid var(--line)}
+.food-inner{width:min(88%,1320px);margin-inline:auto}
+.food-hero .food-inner{padding:clamp(3.5rem,9vw,7rem) 0}
+.food-hero h1{font-size:clamp(4.5rem,11vw,9rem)}
+.food-hero p:last-child{margin-top:.65rem}
+.food-content{padding-block:clamp(2rem,5vw,4rem)}
+#menu-controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;max-width:44rem;margin-bottom:.65rem}
+#menu-controls label{display:block;font-weight:700;margin-bottom:.3rem}
+#menu-controls input,#menu-controls select{width:100%;min-height:46px;padding:.65rem .85rem;font:inherit;color:var(--cream);background:#1b2018;border:1px solid var(--line);border-radius:4px}
+#menu-controls select{appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:5px 5px;background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-repeat:no-repeat}
+.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem;align-items:start}
+.food-group{border:1px solid var(--line);border-radius:4px;background:#1b2018;padding:clamp(1rem,3vw,1.65rem)}
+.food-group h2{font-size:clamp(2rem,4vw,3.25rem);color:var(--gold);margin:0 0 .7rem}
+.food-group ul{padding:0;margin:0;list-style:none}
+.food-group li{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:start;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.food-group li:last-child{border-bottom:0}
+.food-group li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.food-note{margin:1.3rem 0 .8rem}
+@media(max-width:700px){.food-grid{grid-template-columns:1fr}}
+@media(max-width:450px){#menu-controls{grid-template-columns:1fr;gap:.6rem}}
