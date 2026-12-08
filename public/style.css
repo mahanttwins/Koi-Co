@@ -9,3 +9,7 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(max-width:380px){h1{font-size:4.6rem}.hero-body{padding-top:9rem}.hero .button{padding-inline:.75rem}}
 @media(max-width:390px){.site-header nav{gap:.5rem;font-size:.875rem}}
+.brand{flex-direction:row;align-items:center;gap:.65rem}
+.brand img{width:3.35rem;height:auto;border-radius:2px}
+.brand small{max-width:7ch;margin:0;line-height:1.25}
+@media(max-width:390px){.brand{gap:.45rem}.brand img{width:2.8rem}}
